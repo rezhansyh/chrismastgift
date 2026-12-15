@@ -1,0 +1,368 @@
+const BIBLE_VERSES = [
+  {
+    text: "Sebab seorang anak telah lahir untuk kita, seorang putera telah diberikan untuk kita; lambang pemerintahan ada di atas bahunya, dan namanya disebutkan orang: Penasihat Ajaib, Allah yang Perkasa, Bapa yang Kekal, Raja Damai.",
+    ref: "Yesaya 9:5",
+  },
+  {
+    text: "Kemuliaan bagi Allah di tempat yang mahatinggi dan damai sejahtera di bumi di antara manusia yang berkenan kepada-Nya.",
+    ref: "Lukas 2:14",
+  },
+  {
+    text: "Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang tunggal, supaya setiap orang yang percaya kepada-Nya tidak binasa, melainkan beroleh hidup yang kekal.",
+    ref: "Yohanes 3:16",
+  },
+  {
+    text: "Terang itu bercahaya di dalam kegelapan dan kegelapan itu tidak menguasainya.",
+    ref: "Yohanes 1:5",
+  },
+  {
+    text: "TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia.",
+    ref: "Bilangan 6:24-25",
+  },
+  {
+    text: "Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan damai sejahtera dan bukan rancangan kecelakaan, untuk memberikan kepadamu hari depan yang penuh harapan.",
+    ref: "Yeremia 29:11",
+  },
+  {
+    text: "Damai sejahtera Kutinggalkan bagimu. Damai sejahtera-Ku Kuberikan kepadamu, dan apa yang Kuberikan tidak seperti yang diberikan oleh dunia kepadamu. Janganlah gelisah dan gentar hatimu.",
+    ref: "Yohanes 14:27",
+  },
+  {
+    text: "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.",
+    ref: "Filipi 4:13",
+  },
+  {
+    text: "Bersukacitalah senantiasa dalam Tuhan! Sekali lagi kukatakan: Bersukacitalah!",
+    ref: "Filipi 4:4",
+  },
+  {
+    text: "TUHAN adalah gembalaku, takkan kekurangan aku. Ia membaringkan aku di padang yang berumput hijau, Ia membimbing aku ke air yang tenang.",
+    ref: "Mazmur 23:1-2",
+  },
+];
+
+const STORAGE_KEY = "virtual_gift_natal_records_v1";
+
+const giftForm = document.getElementById("gift-form");
+const formHeading = document.getElementById("form-heading");
+const resetFormBtn = document.getElementById("reset-form-btn");
+const editingIdInput = document.getElementById("editing-id");
+const inputTo = document.getElementById("input-to");
+const inputFrom = document.getElementById("input-from");
+const inputMsg = document.getElementById("input-msg");
+const inputVerse = document.getElementById("input-verse");
+const randomVerseBtn = document.getElementById("random-verse-btn");
+const inputImgUrl = document.getElementById("input-img-url");
+const inputImgFile = document.getElementById("input-img-file");
+const clearImgBtn = document.getElementById("clear-img-btn");
+const imgPreviewWrap = document.getElementById("img-preview-wrap");
+const imgPreview = document.getElementById("img-preview");
+const formStatus = document.getElementById("form-status");
+const giftsTbody = document.getElementById("gifts-tbody");
+const totalCountEl = document.getElementById("total-count");
+const exportJsonBtn = document.getElementById("export-json-btn");
+
+let records = loadRecords();
+
+function loadRecords() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+async function syncToServer() {
+  try {
+    await fetch("/api/gifts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(records),
+    });
+  } catch {
+    // Mode statis tanpa server.js: tetap aman di localStorage & bisa Export gifts.json
+  }
+}
+
+function saveRecords() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  syncToServer();
+}
+
+async function initRecordsFromServer() {
+  for (const endpoint of ["/api/gifts", "gifts.json"]) {
+    try {
+      const res = await fetch(endpoint, { cache: "no-store" });
+      if (res.ok) {
+        const remote = await res.json();
+        if (Array.isArray(remote) && remote.length > 0) {
+          records = remote;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+          renderTable();
+          return;
+        }
+      }
+    } catch {
+      // Lanjut
+    }
+  }
+  if (records.length > 0) syncToServer();
+}
+
+function populateVerseOptions() {
+  inputVerse.innerHTML = "";
+  BIBLE_VERSES.forEach((v, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = `${v.ref} — ${v.text.slice(0, 48)}...`;
+    inputVerse.appendChild(opt);
+  });
+  inputVerse.value = String(Math.floor(Math.random() * BIBLE_VERSES.length));
+}
+
+function makeSlug(name, excludeId = "") {
+  const clean = (name || "sahabat")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+  const base = `hadiahnatal_untuk${clean || "kamu"}`;
+  let slug = base;
+  let counter = 2;
+  while (records.some((r) => r.slug === slug && r.id !== excludeId)) {
+    slug = `${base}${counter}`;
+    counter++;
+  }
+  return slug;
+}
+
+function buildRecipientUrl(record) {
+  const slug = record.slug || makeSlug(record.to, record.id);
+  const base = new URL("./", window.location.href);
+  return `${base.origin}${base.pathname}?${slug}`;
+}
+
+function updateImagePreview(src) {
+  if (src) {
+    imgPreview.src = src;
+    imgPreviewWrap.classList.remove("hidden");
+  } else {
+    imgPreview.src = "";
+    imgPreviewWrap.classList.add("hidden");
+  }
+}
+
+function resetFormState() {
+  editingIdInput.value = "";
+  formHeading.textContent = "Buat Hadiah Baru";
+  resetFormBtn.classList.add("hidden");
+  giftForm.reset();
+  inputVerse.value = String(Math.floor(Math.random() * BIBLE_VERSES.length));
+  updateImagePreview("");
+}
+
+function formatTime(iso) {
+  try {
+    return new Date(iso).toLocaleString("id-ID", {
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch {
+    return "-";
+  }
+}
+
+function renderTable() {
+  totalCountEl.textContent = String(records.length);
+  if (records.length === 0) {
+    giftsTbody.innerHTML = `
+      <tr class="empty-row">
+        <td colspan="6">Belum ada link hadiah yang dibuat. Isi form di samping untuk membuat link pertama.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  giftsTbody.innerHTML = "";
+  records.forEach((rec, index) => {
+    const tr = document.createElement("tr");
+    const verseRef = BIBLE_VERSES[rec.v]?.ref || "Acak";
+    const shareUrl = buildRecipientUrl(rec);
+
+    tr.innerHTML = `
+      <td>${index + 1}</td>
+      <td><strong></strong></td>
+      <td></td>
+      <td></td>
+      <td>${formatTime(rec.updatedAt || rec.createdAt)}</td>
+      <td>
+        <div class="action-group">
+          <button type="button" class="act-btn act-copy">Salin Link</button>
+          <a class="act-btn act-open" target="_blank" rel="noopener">Buka</a>
+          <button type="button" class="act-btn act-edit">Edit</button>
+          <button type="button" class="act-btn act-del">Hapus</button>
+        </div>
+      </td>
+    `;
+
+    const cells = tr.querySelectorAll("td");
+    cells[1].querySelector("strong").textContent = rec.to;
+    cells[2].textContent = rec.from;
+    cells[3].textContent = verseRef;
+
+    const copyBtn = tr.querySelector(".act-copy");
+    const openLink = tr.querySelector(".act-open");
+    const editBtn = tr.querySelector(".act-edit");
+    const delBtn = tr.querySelector(".act-del");
+
+    openLink.href = shareUrl;
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copyBtn.textContent = "Tersalin ✓";
+        setTimeout(() => {
+          copyBtn.textContent = "Salin Link";
+        }, 1600);
+      } catch {
+        formStatus.textContent = "Link siap: klik tombol Buka lalu salin URL dari address bar.";
+      }
+    });
+
+    editBtn.addEventListener("click", () => {
+      editingIdInput.value = rec.id;
+      formHeading.textContent = `Edit Hadiah: ${rec.to}`;
+      resetFormBtn.classList.remove("hidden");
+      inputTo.value = rec.to;
+      inputFrom.value = rec.from;
+      inputMsg.value = rec.msg;
+      inputVerse.value = String(rec.v);
+      inputImgUrl.value = rec.img || "";
+      updateImagePreview(rec.img || "");
+      formStatus.textContent = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    delBtn.addEventListener("click", () => {
+      records = records.filter((item) => item.id !== rec.id);
+      saveRecords();
+      if (editingIdInput.value === rec.id) resetFormState();
+      renderTable();
+    });
+
+    giftsTbody.appendChild(tr);
+  });
+}
+
+// Kompresi gambar upload agar ringkas di link & localStorage
+function compressUploadedImage(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 260;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.65));
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+inputImgFile.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const dataUrl = await compressUploadedImage(file);
+  inputImgUrl.value = dataUrl;
+  updateImagePreview(dataUrl);
+});
+
+inputImgUrl.addEventListener("input", () => {
+  updateImagePreview(inputImgUrl.value.trim());
+});
+
+clearImgBtn.addEventListener("click", () => {
+  inputImgUrl.value = "";
+  inputImgFile.value = "";
+  updateImagePreview("");
+});
+
+randomVerseBtn.addEventListener("click", () => {
+  const next = Math.floor(Math.random() * BIBLE_VERSES.length);
+  inputVerse.value = String(next);
+});
+
+resetFormBtn.addEventListener("click", () => {
+  resetFormState();
+  formStatus.textContent = "";
+});
+
+giftForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const editId = editingIdInput.value;
+  const now = new Date().toISOString();
+
+  const recordId = editId || `gift_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const payload = {
+    id: recordId,
+    slug: makeSlug(inputTo.value.trim(), recordId),
+    to: inputTo.value.trim(),
+    from: inputFrom.value.trim(),
+    msg: inputMsg.value.trim(),
+    v: Number(inputVerse.value) || 0,
+    img: inputImgUrl.value.trim(),
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  if (editId) {
+    const idx = records.findIndex((r) => r.id === editId);
+    if (idx >= 0) {
+      payload.createdAt = records[idx].createdAt;
+      records[idx] = payload;
+    }
+    formStatus.textContent = `Hadiah untuk ${payload.to} berhasil diperbarui & link siap dibagikan!`;
+  } else {
+    records.unshift(payload);
+    formStatus.textContent = `Link hadiah untuk ${payload.to} berhasil dibuat dan disimpan ke tabel!`;
+  }
+
+  saveRecords();
+  renderTable();
+
+  const shareUrl = buildRecipientUrl(payload);
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    formStatus.textContent += " (Link otomatis disalin ke clipboard ✓)";
+  } catch {
+    // Abaikan jika clipboard ditolak
+  }
+
+  resetFormState();
+});
+
+if (exportJsonBtn) {
+  exportJsonBtn.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(records, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "gifts.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+}
+
+populateVerseOptions();
+renderTable();
+initRecordsFromServer();

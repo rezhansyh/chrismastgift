@@ -1,0 +1,1104 @@
+:root {
+  --bg-night: #071913;
+  --bg-pine: #102b22;
+  --crimson: #b91c1c;
+  --crimson-dark: #7f1d1d;
+  --env-cream: #f8f1e3;
+  --env-shade: #e8dcc4;
+  --env-flap: #efe4ce;
+  --gold: #eab308;
+  --gold-soft: #fde047;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: #f9fafb;
+  background: radial-gradient(circle at 50% 20%, #1b4332 0%, var(--bg-pine) 48%, var(--bg-night) 100%);
+  overflow-x: hidden;
+}
+
+#snow-canvas,
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#snow-canvas {
+  z-index: 1;
+}
+
+#confetti-canvas {
+  z-index: 55;
+}
+
+/* Lampu Natal Atas */
+.garland {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  z-index: 5;
+  pointer-events: none;
+  border-top: 3px solid rgba(255, 255, 255, 0.12);
+}
+
+.lights-row {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 12px;
+}
+
+.bulb {
+  width: 12px;
+  height: 18px;
+  border-radius: 50% 50% 45% 45%;
+  margin-top: 2px;
+  position: relative;
+  animation: twinkle 2.4s infinite ease-in-out;
+}
+
+.bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 3px;
+  width: 6px;
+  height: 5px;
+  background: #27272a;
+  border-radius: 2px;
+}
+
+.bulb.red {
+  background: #ef4444;
+  box-shadow: 0 0 14px #ef4444;
+}
+.bulb.gold {
+  background: #facc15;
+  box-shadow: 0 0 14px #facc15;
+}
+.bulb.green {
+  background: #22c55e;
+  box-shadow: 0 0 14px #22c55e;
+}
+.bulb.blue {
+  background: #38bdf8;
+  box-shadow: 0 0 14px #38bdf8;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+/* Top Bar */
+.top-bar {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 32px 20px 8px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pill-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.pill-btn-gold {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.25), rgba(202, 138, 4, 0.35));
+  border-color: rgba(250, 204, 21, 0.55);
+  color: #fef08a;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Stage Utama */
+.stage {
+  position: relative;
+  z-index: 10;
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px 40px;
+}
+
+.hero-header {
+  text-align: center;
+  margin-bottom: 18px;
+  transition: transform 0.6s ease, opacity 0.5s ease;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.76rem;
+  color: var(--gold-soft);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.recipient-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: rgba(243, 244, 246, 0.82);
+  font-size: 0.95rem;
+}
+
+/* Arena Amplop & Kartu */
+.envelope-arena {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 8px;
+  transition: min-height 0.7s ease;
+}
+
+.envelope-arena.is-open {
+  min-height: 500px;
+  justify-content: flex-end;
+  padding-top: 28px;
+}
+
+/* Amplop Kraft Natal */
+.envelope {
+  position: relative;
+  width: 330px;
+  height: 215px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  perspective: 1000px;
+  z-index: 12;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: envIdle 3.4s infinite ease-in-out;
+}
+
+.envelope:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+@keyframes envIdle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.envelope.untying {
+  animation: envShake 0.45s ease-in-out;
+}
+
+@keyframes envShake {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-1.5deg) scale(1.02);
+  }
+  75% {
+    transform: rotate(1.5deg) scale(1.02);
+  }
+}
+
+.envelope.opened {
+  animation: none;
+  transform: translateY(24px) scale(0.9);
+  cursor: default;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #b89268 0%, #9b764e 100%);
+  border-radius: 10px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.env-letter-peek {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  height: 120px;
+  background: #fffdf7;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.55s ease 0.15s, opacity 0.4s ease 0.25s;
+}
+
+.envelope.opened .env-letter-peek {
+  transform: translateY(-30px);
+  opacity: 0;
+}
+
+/* Permukaan depan Kraft Parcel */
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 3;
+  background: linear-gradient(145deg, #c29e75 0%, #ad8559 55%, #997248 100%);
+  border: 1px solid rgba(255, 245, 228, 0.22);
+  box-shadow: inset 0 0 24px rgba(62, 39, 18, 0.25);
+}
+
+/* Bintik salju putih lukisan tangan */
+.kraft-dots {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 1.5px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.65) 1px, transparent 1.3px);
+  background-size: 38px 34px, 26px 29px;
+  background-position: 6px 8px, 19px 21px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.kraft-swirl {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.swirl-tl {
+  top: 10px;
+  right: 56px;
+}
+
+.swirl-br {
+  bottom: 10px;
+  left: 12px;
+}
+
+/* Perangko Special Delivery */
+.stamp-card {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 98px;
+  height: 76px;
+  background: #b91c1c;
+  border: 3px dotted #f8fafc;
+  border-radius: 4px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+  text-align: center;
+}
+
+.stamp-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.05;
+  color: #fde047;
+}
+
+.stamp-tree {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Tulisan Tangan Putih */
+.handwritten-to {
+  position: absolute;
+  right: 14px;
+  bottom: 24px;
+  text-align: right;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  line-height: 1.2;
+  color: #fffef9;
+  text-shadow: 0 1px 3px rgba(62, 39, 18, 0.55);
+  max-width: 158px;
+}
+
+.handwritten-to strong {
+  font-size: 1.25rem;
+}
+
+.handwritten-from {
+  font-size: 0.95rem;
+  opacity: 0.94;
+}
+
+.kraft-strip {
+  position: absolute;
+  left: 14px;
+  bottom: 24px;
+  background: #e7d5bc;
+  color: #4a3525;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.red-sticker {
+  position: absolute;
+  right: 14px;
+  top: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #b91c1c;
+  border: 1.5px dashed #fef2f2;
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1.05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+/* Tutup atas amplop (terlihat terbuka saat .opened) */
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  right: 2px;
+  height: 112px;
+  background: linear-gradient(180deg, #cba77e 0%, #b48c60 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  z-index: 2;
+  opacity: 0;
+}
+
+.envelope.opened .env-flap {
+  opacity: 1;
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Tali Rami Merah-Putih (Baker's Twine) */
+.twine-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.twine-v,
+.twine-h {
+  position: absolute;
+  background: repeating-linear-gradient(
+    45deg,
+    #b91c1c 0px,
+    #b91c1c 6px,
+    #f8fafc 6px,
+    #f8fafc 12px
+  );
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+}
+
+.twine-v {
+  top: -3px;
+  bottom: -3px;
+  left: 44%;
+  width: 7px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+}
+
+.twine-h {
+  left: -3px;
+  right: -3px;
+  top: 48%;
+  height: 7px;
+  transform: translateY(-50%);
+  border-radius: 4px;
+}
+
+/* Simpul & Pita Tali di Tengah */
+.twine-bow {
+  position: absolute;
+  left: 44%;
+  top: 48%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+}
+
+.bow-loop {
+  position: absolute;
+  width: 26px;
+  height: 16px;
+  border: 4px solid #dc2626;
+  border-radius: 50%;
+  top: 18px;
+  box-shadow: inset 0 0 0 1.5px #f8fafc, 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.45s ease;
+}
+
+.loop-l {
+  left: 4px;
+  transform: rotate(-28deg);
+}
+
+.loop-r {
+  right: 4px;
+  transform: rotate(28deg);
+}
+
+.bow-tail {
+  position: absolute;
+  top: 32px;
+  width: 5px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    45deg,
+    #b91c1c 0px,
+    #b91c1c 4px,
+    #f8fafc 4px,
+    #f8fafc 8px
+  );
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 0.45s ease;
+}
+
+.tail-l {
+  left: 24px;
+  transform: rotate(24deg);
+}
+
+.tail-r {
+  right: 24px;
+  transform: rotate(-24deg);
+}
+
+.bow-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 35%, #f8fafc, #b91c1c);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* Animasi Melepas Tali (.untying & .opened) */
+.envelope.untying .loop-l,
+.envelope.opened .loop-l {
+  transform: translate(-18px, -10px) rotate(-65deg) scale(0.75);
+}
+
+.envelope.untying .loop-r,
+.envelope.opened .loop-r {
+  transform: translate(18px, -10px) rotate(65deg) scale(0.75);
+}
+
+.envelope.untying .tail-l,
+.envelope.opened .tail-l {
+  transform: translate(-12px, 14px) rotate(55deg);
+}
+
+.envelope.untying .tail-r,
+.envelope.opened .tail-r {
+  transform: translate(12px, 14px) rotate(-55deg);
+}
+
+.envelope.untying .twine-bow,
+.envelope.opened .twine-bow {
+  transform: translate(-50%, -50%) scale(1.25);
+  opacity: 0;
+}
+
+.envelope.untying .twine-v,
+.envelope.opened .twine-v {
+  transform: translateX(-50%) scaleY(0);
+  opacity: 0;
+  transition-delay: 0.25s;
+}
+
+.envelope.untying .twine-h,
+.envelope.opened .twine-h {
+  transform: translateY(-50%) scaleX(0);
+  opacity: 0;
+  transition-delay: 0.3s;
+}
+
+/* Layer 3 Kartu Melayang */
+.floating-cards-layer {
+  position: relative;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
+  margin-bottom: 0;
+  transition: height 0.6s ease, margin-bottom 0.6s ease;
+}
+
+.envelope-arena.is-open .floating-cards-layer {
+  height: 300px;
+  margin-bottom: -24px;
+}
+
+.floating-card {
+  position: absolute;
+  width: 256px;
+  min-height: 272px;
+  background: #5c2620;
+  color: #fffdf9;
+  border-radius: 12px;
+  padding: 14px 14px 14px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 0 24px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translate(0, 150px) scale(0.28);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease,
+    box-shadow 0.25s ease;
+  cursor: pointer;
+  pointer-events: none;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card-impasto-brown {
+  background: linear-gradient(155deg, #642a23 0%, #4d1f19 100%);
+}
+
+.card-impasto-blue {
+  background: linear-gradient(155deg, #8796b2 0%, #6d7c98 100%);
+}
+
+.card-impasto-green {
+  background: linear-gradient(155deg, #256a56 0%, #194c3d 100%);
+}
+
+.paint-dots {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.85) 1.4px, transparent 1.8px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.65) 1px, transparent 1.4px);
+  background-size: 42px 38px, 28px 31px;
+  background-position: 8px 10px, 21px 24px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.painted-merry {
+  position: relative;
+  z-index: 2;
+  font-family: "Caveat", var(--font-serif);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #fffef9;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+  margin-bottom: 4px;
+  transform: rotate(-2deg);
+}
+
+.impasto-art {
+  position: relative;
+  z-index: 2;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.impasto-svg {
+  width: 118px;
+  height: 76px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Posisi kartu saat amplop terbuka (melayang membentuk kipas di udara) */
+.envelope-arena.is-open .floating-card {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.envelope-arena.is-open .card-1 {
+  transform: translate(-275px, -18px) rotate(-6deg) scale(1);
+  transition-delay: 0.22s;
+  animation: float1 4.2s ease-in-out 1.1s infinite;
+}
+
+.envelope-arena.is-open .card-2 {
+  transform: translate(0px, -46px) rotate(0deg) scale(1.03);
+  transition-delay: 0.36s;
+  animation: float2 4.6s ease-in-out 1.25s infinite;
+  z-index: 22;
+}
+
+.envelope-arena.is-open .card-3 {
+  transform: translate(275px, -18px) rotate(6deg) scale(1);
+  transition-delay: 0.5s;
+  animation: float3 4.4s ease-in-out 1.4s infinite;
+}
+
+@keyframes float1 {
+  0%,
+  100% {
+    transform: translate(-275px, -18px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(-275px, -32px) rotate(-4.5deg);
+  }
+}
+
+@keyframes float2 {
+  0%,
+  100% {
+    transform: translate(0px, -46px) rotate(0deg) scale(1.03);
+  }
+  50% {
+    transform: translate(0px, -62px) rotate(1deg) scale(1.03);
+  }
+}
+
+@keyframes float3 {
+  0%,
+  100% {
+    transform: translate(275px, -18px) rotate(6deg);
+  }
+  50% {
+    transform: translate(275px, -32px) rotate(4.5deg);
+  }
+}
+
+.floating-card:hover {
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.5),
+    0 0 0 3px rgba(250, 204, 21, 0.65);
+  z-index: 28;
+}
+
+/* Mode Fokus saat kartu diklik */
+.focus-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 14, 10, 0.74);
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+  z-index: 30;
+}
+
+.floating-card.is-focused {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: min(90vw, 370px);
+  min-height: 360px;
+  padding: 24px 22px;
+  transform: translate(-50%, -50%) rotate(0deg) scale(1.05) !important;
+  animation: none !important;
+  z-index: 45 !important;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* Isi tiap kartu */
+.card-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.painted-content {
+  background: rgba(255, 252, 245, 0.92);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 10px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card-heading {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: #111827;
+  margin-bottom: 5px;
+  line-height: 1.15;
+}
+
+.card-body-text {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #374151;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.floating-card.is-focused .card-body-text {
+  -webkit-line-clamp: unset;
+  font-size: 0.88rem;
+}
+
+.card-sign {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.card-sign strong {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: #111827;
+}
+
+/* Kartu 2: Ayat Alkitab */
+.verse-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #1f2937;
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.floating-card.is-focused .verse-text {
+  -webkit-line-clamp: unset;
+  font-size: 1.08rem;
+}
+
+.verse-ref {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--crimson);
+  margin-bottom: 3px;
+}
+
+.verse-note {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+/* Kartu 3: Lukisan Wajah */
+.portrait-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 175px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 252, 245, 0.9);
+  background: #f9f2e4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.floating-card.is-focused .portrait-frame {
+  max-height: 240px;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portrait-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.sketch-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder-caption {
+  position: absolute;
+  bottom: 6px;
+  background: rgba(255, 253, 247, 0.92);
+  color: #78350f;
+  font-size: 0.64rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.portrait-caption {
+  font-size: 0.8rem;
+  color: #fffef9;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  margin-bottom: 8px;
+}
+
+.download-btn {
+  align-self: center;
+  background: rgba(255, 253, 247, 0.94);
+  color: #194c3d;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+.hint-bar {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: #fde68a;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Modal Kustomisasi */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(4, 15, 11, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  background: #ffffff;
+  color: var(--ink);
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.modal-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+
+.close-btn {
+  background: #f3f4f6;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.customizer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.primary-btn,
+.secondary-btn {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.secondary-btn {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+/* Responsif Tablet / HP */
+@media (max-width: 840px) {
+  .envelope-arena.is-open {
+    min-height: 600px;
+    padding-top: 16px;
+  }
+
+  .envelope-arena.is-open .floating-cards-layer {
+    height: auto;
+    min-height: 340px;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .envelope-arena.is-open .floating-card {
+    position: relative;
+    width: calc(50% - 10px);
+    min-width: 160px;
+    max-width: 230px;
+    min-height: 250px;
+    transform: translate(0, 0) scale(1);
+    animation: floatMobile 4s ease-in-out infinite;
+  }
+
+  .envelope-arena.is-open .card-1 {
+    animation-delay: 0s;
+  }
+  .envelope-arena.is-open .card-2 {
+    animation-delay: 0.5s;
+  }
+  .envelope-arena.is-open .card-3 {
+    animation-delay: 1s;
+  }
+
+  @keyframes floatMobile {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}

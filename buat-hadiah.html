@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembuat Hadiah Natal Virtual 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="creator.css" />
+</head>
+<body>
+  <div class="creator-shell">
+    <header class="creator-header">
+      <div>
+        <p class="eyebrow">Panel Khusus Pembuat Hadiah</p>
+        <h1>Buat &amp; Kelola Link Hadiah Natal ✉️</h1>
+        <p class="subtitle">
+          Isi detail hadiah untuk setiap penerima. Penerima yang membuka link hanya bisa melihat hadiah miliknya sendiri.
+        </p>
+      </div>
+      <a href="index.html" class="outline-link" target="_blank" rel="noopener">
+        Lihat Halaman Default ↗
+      </a>
+    </header>
+
+    <div class="creator-grid">
+      <!-- Form Buat / Edit Hadiah -->
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <div class="panel-head">
+          <h2 id="form-heading">Buat Hadiah Baru</h2>
+          <button id="reset-form-btn" class="text-btn hidden" type="button">Batal Edit</button>
+        </div>
+
+        <form id="gift-form" class="gift-form">
+          <input type="hidden" id="editing-id" value="" />
+
+          <div class="field-row">
+            <label class="field">
+              <span>Nama Penerima</span>
+              <input type="text" id="input-to" maxlength="40" placeholder="Contoh: Emma" required />
+            </label>
+            <label class="field">
+              <span>Nama Pengirim</span>
+              <input type="text" id="input-from" maxlength="40" placeholder="Contoh: Susan" required />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Ucapan Natal (Kartu 1)</span>
+            <textarea
+              id="input-msg"
+              rows="3"
+              maxlength="280"
+              placeholder="Tulis ucapan hangat untuk penerima..."
+              required
+            ></textarea>
+          </label>
+
+          <div class="field">
+            <div class="field-head">
+              <span>Ayat Alkitab (Kartu 2)</span>
+              <button type="button" id="random-verse-btn" class="mini-btn">🎲 Acak Ayat</button>
+            </div>
+            <select id="input-verse"></select>
+          </div>
+
+          <div class="field">
+            <span>Lukisan Wajah Digital Scan (Kartu 3)</span>
+            <div class="portrait-inputs">
+              <input
+                type="text"
+                id="input-img-url"
+                placeholder="Path/URL gambar (contoh: assets/emma.jpg) atau upload di bawah"
+              />
+              <div class="upload-row">
+                <input type="file" id="input-img-file" accept="image/*" />
+                <button type="button" id="clear-img-btn" class="mini-btn">Hapus Foto</button>
+              </div>
+              <div id="img-preview-wrap" class="img-preview-wrap hidden">
+                <img id="img-preview" src="" alt="Pratinjau lukisan wajah" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-btn" class="primary-btn">
+              💾 Simpan &amp; Buat Link Hadiah
+            </button>
+          </div>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Tabel Daftar Hadiah yang Telah Dibagikan -->
+      <section class="panel table-panel" aria-labelledby="table-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="table-heading">Daftar Hadiah Dibagikan</h2>
+            <p class="table-sub">Total: <strong id="total-count">0</strong> link penerima</p>
+          </div>
+          <button id="export-json-btn" class="mini-btn" type="button" title="Unduh file gifts.json untuk hosting statis">
+            📦 Export gifts.json
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="gifts-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Penerima</th>
+                <th>Pengirim</th>
+                <th>Ayat Alkitab</th>
+                <th>Dibuat</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="gifts-tbody">
+              <tr class="empty-row">
+                <td colspan="6">Belum ada link hadiah yang dibuat. Isi form di samping untuk membuat link pertama.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="creator.js"></script>
+</body>
+</html>

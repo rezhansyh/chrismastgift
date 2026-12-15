@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amplop Hadiah Natal Virtual ✉️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Kanvas Salju & Konfeti -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Dekorasi Lampu Natal Atas -->
+  <div class="garland" aria-hidden="true">
+    <div class="lights-row" id="lights-row"></div>
+  </div>
+
+  <!-- Bar Kontrol Atas (Hanya Musik & Tutup Amplop untuk Penerima) -->
+  <header class="top-bar">
+    <a id="creator-entry-link" href="buat-hadiah.html" class="pill-btn pill-btn-gold hidden">
+      <span class="btn-icon">✨</span>
+      <span>Buat Link Hadiah</span>
+    </a>
+    <button id="music-btn" class="pill-btn" type="button" aria-pressed="false">
+      <span class="btn-icon" id="music-icon">🎵</span>
+      <span id="music-label">Putar: Last Christmas</span>
+    </button>
+    <button id="reset-btn" class="pill-btn hidden" type="button">
+      <span class="btn-icon">✉️</span>
+      <span>Tutup Amplop</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <!-- Header Judul -->
+    <div class="hero-header" id="hero-header">
+      <p class="eyebrow">Surat &amp; Hadiah Natal Untuk</p>
+      <h1 class="recipient-title" id="recipient-heading">Sahabat Tersayang</h1>
+      <p class="subtitle" id="stage-subtitle">Ketuk amplop untuk melepas tali dan membuka kejutan di dalamnya.</p>
+    </div>
+
+    <!-- Area Amplop + 3 Kartu Melayang -->
+    <section class="envelope-arena" id="envelope-arena" aria-label="Amplop Hadiah Natal">
+      <!-- 3 Kartu yang keluar dan melayang di udara -->
+      <div class="floating-cards-layer" id="cards-layer" aria-live="polite">
+        <!-- Overlay fokus saat salah satu kartu diklik -->
+        <div id="focus-backdrop" class="focus-backdrop hidden" aria-hidden="true"></div>
+
+        <!-- Kartu 1: Ucapan Natal (Gaya Cat Impasto Pohon Natal di Cokelat Burgundy) -->
+        <article
+          class="floating-card card-1 card-impasto-brown"
+          data-card="1"
+          tabindex="0"
+          role="button"
+          aria-label="Kartu 1: Ucapan Natal. Klik untuk memperbesar"
+        >
+          <span class="paint-dots" aria-hidden="true"></span>
+          <p class="painted-merry">Merry Christmas</p>
+          <div class="impasto-art" aria-hidden="true">
+            <svg viewBox="0 0 120 82" class="impasto-svg">
+              <!-- Pohon Natal cat tebal impasto -->
+              <path d="M60 12 L42 36 L78 36 Z" fill="#2d5a43" stroke="#e8efe5" stroke-width="3" stroke-linejoin="round" />
+              <path d="M60 24 L32 54 L88 54 Z" fill="#35684d" stroke="#f3f7f0" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M60 38 L22 72 L98 72 Z" fill="#264e39" stroke="#e8efe5" stroke-width="4" stroke-linejoin="round" />
+              <path d="M36 46 Q52 40 66 47 T86 45" fill="none" stroke="#f9fafb" stroke-width="4.5" stroke-linecap="round" opacity="0.85" />
+              <path d="M28 63 Q48 56 64 64 T92 61" fill="none" stroke="#f9fafb" stroke-width="5" stroke-linecap="round" opacity="0.9" />
+              <circle cx="60" cy="11" r="6" fill="#eab308" />
+              <circle cx="52" cy="34" r="3.5" fill="#dc2626" />
+              <circle cx="70" cy="48" r="3.5" fill="#eab308" />
+              <circle cx="44" cy="60" r="3.8" fill="#dc2626" />
+              <circle cx="76" cy="65" r="3.5" fill="#eab308" />
+            </svg>
+          </div>
+          <div class="card-inner painted-content">
+            <h2 class="card-heading">Untuk <span id="card-recipient">Sahabat Tersayang</span>,</h2>
+            <p class="card-body-text" id="card-message">
+              Semoga damai, sukacita, dan kehangatan Natal selalu menyertai setiap langkahmu. Terima kasih sudah menjadi terang dan berkat bagi orang-orang di sekitarmu tahun ini.
+            </p>
+            <p class="card-sign">Dengan hangat, <strong id="card-sender">Pengirim</strong></p>
+          </div>
+        </article>
+
+        <!-- Kartu 2: Ayat Alkitab Random (Gaya Cat Impasto Snowman di Biru Abu) -->
+        <article
+          class="floating-card card-2 card-impasto-blue"
+          data-card="2"
+          tabindex="0"
+          role="button"
+          aria-label="Kartu 2: Ayat Alkitab Spesial. Klik untuk memperbesar"
+        >
+          <span class="paint-dots" aria-hidden="true"></span>
+          <p class="painted-merry">Merry Christmas</p>
+          <div class="impasto-art" aria-hidden="true">
+            <svg viewBox="0 0 120 82" class="impasto-svg">
+              <!-- Snowman cat tebal impasto -->
+              <ellipse cx="60" cy="76" rx="46" ry="9" fill="#f8fafc" opacity="0.9" />
+              <circle cx="60" cy="57" r="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2.5" />
+              <circle cx="60" cy="31" r="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2.5" />
+              <!-- Topi & syal merah -->
+              <path d="M48 22 Q60 6 72 22 Z" fill="#b91c1c" />
+              <path d="M46 22 Q60 26 74 22" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+              <circle cx="60" cy="9" r="3.5" fill="#ffffff" />
+              <path d="M47 41 Q60 46 73 41" fill="none" stroke="#b91c1c" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M67 43 L74 58" stroke="#b91c1c" stroke-width="5.5" stroke-linecap="round" />
+              <circle cx="55" cy="29" r="2" fill="#1e293b" />
+              <circle cx="65" cy="29" r="2" fill="#1e293b" />
+              <polygon points="60,31 67,33 60,35" fill="#f97316" />
+              <circle cx="60" cy="53" r="2" fill="#1e293b" />
+              <circle cx="60" cy="61" r="2" fill="#1e293b" />
+            </svg>
+          </div>
+          <div class="card-inner painted-content verse-inner">
+            <blockquote class="verse-text" id="verse-text">
+              "Sebab seorang anak telah lahir untuk kita..."
+            </blockquote>
+            <cite class="verse-ref" id="verse-ref">Yesaya 9:5</cite>
+            <p class="verse-note">Ayat spesial untuk <span id="verse-for">kamu</span></p>
+          </div>
+        </article>
+
+        <!-- Kartu 3: Lukisan Wajah Digital Scan (Gaya Cat Impasto Hijau Pinus) -->
+        <article
+          class="floating-card card-3 card-impasto-green"
+          data-card="3"
+          tabindex="0"
+          role="button"
+          aria-label="Kartu 3: Lukisan Wajah Digital. Klik untuk memperbesar"
+        >
+          <span class="paint-dots" aria-hidden="true"></span>
+          <p class="painted-merry">Merry Christmas</p>
+          <div class="card-inner portrait-inner">
+            <div class="portrait-frame">
+              <img
+                id="portrait-img"
+                src=""
+                alt="Lukisan wajah penerima hasil scan digital"
+                class="portrait-img hidden"
+              />
+              <!-- Placeholder artistik jika gambar scan belum diunggah -->
+              <div id="portrait-placeholder" class="portrait-placeholder">
+                <svg viewBox="0 0 180 210" class="sketch-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fdf8ec" />
+                      <stop offset="100%" stop-color="#f3e5c8" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="180" height="210" rx="10" fill="url(#paperGrad)" />
+                  <circle cx="90" cy="84" r="46" fill="#f7dec8" stroke="#6b4f3a" stroke-width="2" />
+                  <path d="M44 82 C44 40, 136 40, 136 82 C126 58, 54 58, 44 82 Z" fill="#4a3525" />
+                  <circle cx="74" cy="84" r="3.5" fill="#2d2016" />
+                  <circle cx="106" cy="84" r="3.5" fill="#2d2016" />
+                  <path d="M76 102 Q90 113 104 102" fill="none" stroke="#8c4a3e" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M42 195 C46 146, 134 146, 138 195" fill="#991b1b" stroke="#6b4f3a" stroke-width="2" />
+                </svg>
+                <span class="placeholder-caption">Lukisan Scan Digital</span>
+              </div>
+            </div>
+            <p class="portrait-caption">
+              Potret <strong id="portrait-name">Sahabat Tersayang</strong>
+            </p>
+            <button id="download-portrait-btn" class="download-btn" type="button">
+              ⬇️ Unduh Lukisan
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Amplop Kraft Natal dengan Tali Pengikat -->
+      <button
+        id="envelope-btn"
+        class="envelope"
+        type="button"
+        aria-label="Ketuk untuk melepas tali dan membuka amplop Natal"
+      >
+        <span class="env-back"></span>
+        <span class="env-letter-peek"></span>
+        <span class="env-flap"></span>
+
+        <!-- Bagian Depan Kraft Parcel -->
+        <span class="env-pocket">
+          <span class="kraft-dots" aria-hidden="true"></span>
+          <span class="kraft-swirl swirl-tl" aria-hidden="true">❄</span>
+          <span class="kraft-swirl swirl-br" aria-hidden="true">✦</span>
+
+          <!-- Perangko Special Delivery -->
+          <span class="stamp-card" aria-hidden="true">
+            <span class="stamp-title">Special<br />Delivery</span>
+            <span class="stamp-tree">🎄</span>
+          </span>
+
+          <!-- Tulisan Tangan Putih -->
+          <span class="handwritten-to">
+            To <strong id="env-to-name">Sahabat Tersayang</strong><br />
+            <span class="handwritten-from">Love from <span id="env-from-name">Pengirim</span></span>
+          </span>
+
+          <span class="kraft-strip" aria-hidden="true">gift from the heart</span>
+          <span class="red-sticker" aria-hidden="true">for<br />you</span>
+        </span>
+
+        <!-- Tali Rami Merah-Putih yang Mengikat Amplop -->
+        <span class="twine-wrap" aria-hidden="true">
+          <span class="twine-v"></span>
+          <span class="twine-h"></span>
+          <span class="twine-bow">
+            <span class="bow-loop loop-l"></span>
+            <span class="bow-loop loop-r"></span>
+            <span class="bow-tail tail-l"></span>
+            <span class="bow-tail tail-r"></span>
+            <span class="bow-center"></span>
+          </span>
+        </span>
+      </button>
+    </section>
+
+    <p class="hint-bar" id="hint-bar">Ketuk amplop untuk membukanya ✉️</p>
+  </main>
+
+  <audio id="bg-music" src="assets/once-bitten.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "gift_1797222078641_3p5d",
+    "to": "Daniel",
+    "from": "Rezz",
+    "msg": "Selamat Natal Daniel!",
+    "v": 7,
+    "img": "",
+    "createdAt": "2026-12-14T04:21:18.641Z",
+    "updatedAt": "2026-12-14T04:21:18.641Z"
+  },
+  {
+    "id": "gift_1797221753139_ahsp",
+    "to": "Emma",
+    "from": "Susan",
+    "msg": "Selamat Natal Emma! Semoga selalu diberkati.",
+    "v": 0,
+    "img": "",
+    "createdAt": "2026-12-14T04:15:53.138Z",
+    "updatedAt": "2026-12-14T04:15:53.138Z"
+  }
+]
