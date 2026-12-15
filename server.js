@@ -78,8 +78,8 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Static files
-  let relPath = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
+  // Static files: root tanpa query langsung masuk ke halaman pembuat hadiah
+  let relPath = pathname === "/" ? (urlObj.search ? "index.html" : "buat-hadiah.html") : pathname.replace(/^\/+/, "");
   if (relPath === "buat-hadiah") relPath = "buat-hadiah.html";
   const fullPath = path.resolve(ROOT_DIR, relPath);
   if (!fullPath.startsWith(ROOT_DIR)) {

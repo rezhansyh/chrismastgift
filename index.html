@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amplop Hadiah Natal Virtual ✉️</title>
+  <script>
+    if (!window.location.search) {
+      window.location.replace("buat-hadiah.html");
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -24,10 +29,6 @@
 
   <!-- Bar Kontrol Atas (Hanya Musik & Tutup Amplop untuk Penerima) -->
   <header class="top-bar">
-    <a id="creator-entry-link" href="buat-hadiah.html" class="pill-btn pill-btn-gold hidden">
-      <span class="btn-icon">✨</span>
-      <span>Buat Link Hadiah</span>
-    </a>
     <button id="music-btn" class="pill-btn" type="button" aria-pressed="false">
       <span class="btn-icon" id="music-icon">🎵</span>
       <span id="music-label">Putar: Last Christmas</span>
@@ -61,7 +62,6 @@
           role="button"
           aria-label="Kartu 1: Ucapan Natal. Klik untuk memperbesar"
         >
-          <button type="button" class="card-close-btn" aria-label="Tutup tampilan penuh">✕</button>
           <span class="paint-dots" aria-hidden="true"></span>
           <p class="painted-merry">Merry Christmas</p>
           <div class="impasto-art" aria-hidden="true">
@@ -96,7 +96,6 @@
           role="button"
           aria-label="Kartu 2: Ayat Alkitab Spesial. Klik untuk memperbesar"
         >
-          <button type="button" class="card-close-btn" aria-label="Tutup tampilan penuh">✕</button>
           <span class="paint-dots" aria-hidden="true"></span>
           <p class="painted-merry">Merry Christmas</p>
           <div class="impasto-art" aria-hidden="true">
@@ -135,7 +134,6 @@
           role="button"
           aria-label="Kartu 3: Lukisan Wajah Digital. Klik untuk memperbesar"
         >
-          <button type="button" class="card-close-btn" aria-label="Tutup tampilan penuh">✕</button>
           <span class="paint-dots" aria-hidden="true"></span>
           <p class="painted-merry">Merry Christmas</p>
           <div class="card-inner portrait-inner">

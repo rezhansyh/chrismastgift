@@ -77,7 +77,6 @@ const musicBtn = document.getElementById("music-btn");
 const musicIcon = document.getElementById("music-icon");
 const musicLabel = document.getElementById("music-label");
 const bgMusic = document.getElementById("bg-music");
-const creatorEntryLink = document.getElementById("creator-entry-link");
 
 let currentData = { ...DEFAULT_DATA };
 let isOpened = false;
@@ -175,15 +174,9 @@ async function fetchSharedRecords() {
 
 async function loadFromUrl() {
   const search = window.location.search;
-  if (/^\?(buat-hadiah|admin|creator)$/i.test(search)) {
+  if (!search || /^\?(buat-hadiah|admin|creator)$/i.test(search)) {
     window.location.replace("buat-hadiah.html");
     return;
-  }
-
-  // Tampilkan akses pembuat hadiah HANYA jika dibuka di root URL tanpa parameter penerima
-  if (creatorEntryLink) {
-    if (!search) creatorEntryLink.classList.remove("hidden");
-    else creatorEntryLink.classList.add("hidden");
   }
 
   const params = new URLSearchParams(search);
@@ -336,13 +329,6 @@ floatingCards.forEach((card) => {
   };
 
   card.addEventListener("click", toggleFocus);
-  const closeBtn = card.querySelector(".card-close-btn");
-  if (closeBtn) {
-    closeBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      clearCardFocus();
-    });
-  }
   card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
