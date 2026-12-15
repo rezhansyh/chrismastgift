@@ -111,11 +111,15 @@ const server = http.createServer((req, res) => {
       return fs.createReadStream(fullPath, { start, end }).pipe(res);
     }
 
-    res.writeHead(200, {
+    const headers = {
       "Content-Type": contentType,
       "Content-Length": stat.size,
       "Accept-Ranges": "bytes",
-    });
+    };
+    if ([".html", ".css", ".js", ".json"].includes(ext)) {
+      headers["Cache-Control"] = "no-store";
+    }
+    res.writeHead(200, headers);
     fs.createReadStream(fullPath).pipe(res);
   });
 });

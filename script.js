@@ -363,13 +363,14 @@ function initSnow() {
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  const flakes = Array.from({ length: 80 }, () => ({
+  const flakes = Array.from({ length: 75 }, (_, idx) => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    r: Math.random() * 2.6 + 1.2,
-    speedY: Math.random() * 1.1 + 0.45,
+    r: Math.random() * 2.5 + 1.2,
+    speedY: Math.random() * 1.0 + 0.4,
     speedX: Math.random() * 0.6 - 0.3,
-    opacity: Math.random() * 0.6 + 0.3,
+    opacity: Math.random() * 0.55 + 0.35,
+    isGold: idx % 3 === 0,
   }));
 
   window.addEventListener("resize", () => {
@@ -383,7 +384,9 @@ function initSnow() {
     for (const f of flakes) {
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+      ctx.fillStyle = f.isGold
+        ? `rgba(200, 146, 56, ${f.opacity * 0.75})`
+        : `rgba(255, 253, 248, ${f.opacity})`;
       ctx.fill();
 
       f.y += f.speedY;
