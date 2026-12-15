@@ -22,6 +22,8 @@
 
 html,
 body {
+  width: 100%;
+  max-width: 100%;
   min-height: 100%;
   font-family: var(--font-sans);
   color: #f9fafb;
@@ -116,7 +118,7 @@ body {
 /* Top Bar */
 .top-bar {
   position: relative;
-  z-index: 15;
+  z-index: 12;
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
@@ -162,13 +164,16 @@ body {
 /* Stage Utama */
 .stage {
   position: relative;
-  z-index: 10;
+  z-index: 20;
+  width: 100%;
+  max-width: 100%;
   min-height: calc(100vh - 80px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 12px 16px 40px;
+  overflow-x: hidden;
 }
 
 .hero-header {
@@ -764,11 +769,40 @@ body {
   z-index: 28;
 }
 
-/* Mode Fokus saat kartu diklik */
+/* Mode Fokus Hampir Penuh Layar saat kartu diklik */
+.card-close-btn {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  background: rgba(17, 24, 39, 0.72);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.card-close-btn:hover {
+  background: rgba(17, 24, 39, 0.92);
+  transform: scale(1.06);
+}
+
+.floating-card.is-focused .card-close-btn {
+  display: inline-flex;
+}
+
 .focus-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(4, 14, 10, 0.74);
+  background: rgba(4, 14, 10, 0.78);
   backdrop-filter: blur(6px);
   pointer-events: auto;
   z-index: 30;
@@ -778,13 +812,39 @@ body {
   position: fixed !important;
   top: 50% !important;
   left: 50% !important;
-  width: min(90vw, 370px);
-  min-height: 360px;
-  padding: 24px 22px;
-  transform: translate(-50%, -50%) rotate(0deg) scale(1.05) !important;
+  width: min(92vw, 440px);
+  min-height: min(74vh, 520px);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 22px 22px;
+  transform: translate(-50%, -50%) rotate(0deg) scale(1) !important;
   animation: none !important;
   z-index: 45 !important;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+}
+
+.floating-card.is-focused .painted-merry {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.floating-card.is-focused .impasto-art {
+  height: 104px;
+  margin-bottom: 12px;
+}
+
+.floating-card.is-focused .impasto-svg {
+  width: 150px;
+  height: 100px;
+}
+
+.floating-card.is-focused .card-heading {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.floating-card.is-focused .painted-content {
+  padding: 18px 16px;
 }
 
 /* Isi tiap kartu */
@@ -1058,28 +1118,112 @@ body {
 }
 
 /* Responsif Tablet / HP */
+/* Responsif Tablet / HP: Scroll ke bawah dengan ukuran kartu ringkas agar tidak terlalu panjang */
 @media (max-width: 840px) {
+  .top-bar {
+    padding: 24px 14px 4px;
+  }
+
+  .stage {
+    padding: 8px 12px 28px;
+    min-height: calc(100vh - 64px);
+  }
+
+  .hero-header {
+    padding: 0 12px;
+    margin-bottom: 8px;
+  }
+
+  .recipient-title {
+    font-size: 1.85rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+
+  .envelope-arena {
+    width: 100%;
+    max-width: 100%;
+    min-height: 230px;
+    padding-top: 12px;
+  }
+
   .envelope-arena.is-open {
-    min-height: 600px;
-    padding-top: 16px;
+    min-height: auto;
+    overflow: visible;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 0 8px;
   }
 
   .envelope-arena.is-open .floating-cards-layer {
+    width: 100%;
+    min-width: 0;
     height: auto;
-    min-height: 340px;
+    min-height: 0;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 12px;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 14px;
   }
 
-  .envelope-arena.is-open .floating-card {
+  .envelope-arena.is-open .floating-card:not(.is-focused) {
     position: relative;
-    width: calc(50% - 10px);
-    min-width: 160px;
-    max-width: 230px;
-    min-height: 250px;
+    width: calc(50% - 8px);
+    min-width: 148px;
+    max-width: 185px;
+    min-height: 195px;
+    padding: 10px 9px 10px;
     transform: translate(0, 0) scale(1);
     animation: floatMobile 4s ease-in-out infinite;
+  }
+
+  .envelope-arena.is-open .floating-card:not(.is-focused) .painted-merry {
+    font-size: 1.15rem;
+    margin-bottom: 2px;
+  }
+
+  .envelope-arena.is-open .floating-card:not(.is-focused) .impasto-art {
+    height: 48px;
+    margin-bottom: 4px;
+  }
+
+  .envelope-arena.is-open .floating-card:not(.is-focused) .impasto-svg {
+    width: 78px;
+    height: 48px;
+  }
+
+  .envelope-arena.is-open .floating-card:not(.is-focused) .painted-content {
+    padding: 7px 7px 6px;
+  }
+
+  .envelope-arena.is-open .floating-card:not(.is-focused) .card-heading {
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+  }
+
+  .envelope-arena.is-open .floating-card:not(.is-focused) .card-body-text,
+  .envelope-arena.is-open .floating-card:not(.is-focused) .verse-text {
+    -webkit-line-clamp: 2;
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+  }
+
+  .envelope-arena.is-open .floating-card:not(.is-focused) .portrait-frame {
+    max-height: 105px;
+    margin-bottom: 5px;
+  }
+
+  .envelope-arena.is-open .floating-card:not(.is-focused) .portrait-caption {
+    font-size: 0.7rem;
+    margin-bottom: 5px;
+  }
+
+  .envelope-arena.is-open .floating-card:not(.is-focused) .download-btn {
+    padding: 4px 9px;
+    font-size: 0.66rem;
   }
 
   .envelope-arena.is-open .card-1 {
@@ -1098,7 +1242,26 @@ body {
       transform: translateY(0);
     }
     50% {
-      transform: translateY(-10px);
+      transform: translateY(-7px);
     }
+  }
+
+  .envelope-arena.is-open .envelope {
+    margin: 0 auto;
+    left: auto;
+    transform: translateY(4px) scale(0.78);
+  }
+
+  .floating-card.is-focused {
+    width: 92vw !important;
+    max-width: 92vw !important;
+    min-height: 78vh;
+    max-height: 88vh;
+  }
+
+  .hint-bar {
+    padding: 0 14px;
+    margin-top: 6px;
+    font-size: 0.82rem;
   }
 }

@@ -250,7 +250,7 @@ function openEnvelope() {
     envelopeBtn.classList.add("opened");
     arena.classList.add("is-open");
     resetBtn.classList.remove("hidden");
-    hintBar.textContent = "Klik salah satu kartu yang melayang untuk melihat lebih dekat ✨";
+    hintBar.textContent = "Ketuk salah satu kartu untuk memperbesar dan membaca lebih jelas ✨";
     stageSubtitle.textContent = "3 kartu spesial telah keluar dari amplop!";
     launchConfetti();
   }, 850);
@@ -336,6 +336,13 @@ floatingCards.forEach((card) => {
   };
 
   card.addEventListener("click", toggleFocus);
+  const closeBtn = card.querySelector(".card-close-btn");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearCardFocus();
+    });
+  }
   card.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -585,6 +592,17 @@ function stopMusic() {
 musicBtn.addEventListener("click", () => {
   if (isPlayingMusic) stopMusic();
   else startMusic();
+});
+
+// Matikan suara otomatis jika pengguna keluar dari browser atau pindah tab (terutama di HP)
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && isPlayingMusic) {
+    stopMusic();
+  }
+});
+
+window.addEventListener("pagehide", () => {
+  if (isPlayingMusic) stopMusic();
 });
 
 // Inisialisasi
