@@ -243,8 +243,32 @@ function findLocalRecord(idOrSlug) {
     const raw = localStorage.getItem("virtual_gift_natal_records_v1");
     if (!raw) return null;
     const list = JSON.parse(raw);
-    if (!Array.isArray(list)) return null;
-    return list.find((r) => r.id === idOrSlug || r.slug === idOrSlug) || null;
+    return matchRecordByKey(list, idOrSlug);
+  } catch {
+    return null;
+  }
+}
+
+async function findIdbRecord(idOrSlug) {
+  if (!idOrSlug || !window.indexedDB) return null;
+  try {
+    const db = await new Promise((resolve, reject) => {
+      const req = indexedDB.open("virtual_gift_natal_db", 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains("gifts_kv")) {
+          req.result.createObjectStore("gifts_kv");
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const list = await new Promise((resolve) => {
+      const tx = db.transaction("gifts_kv", "readonly");
+      const req = tx.objectStore("gifts_kv").get("records");
+      req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+      req.onerror = () => resolve([]);
+    });
+    return matchRecordByKey(list, idOrSlug);
   } catch {
     return null;
   }
@@ -258,10 +282,23 @@ function getSlugFromSearch(search) {
 }
 
 function formatNameFromSlug(slug) {
-  const match = slug.match(/^hadiahnatal_untuk(.+)$/i);
-  if (!match) return "";
-  const raw = match[1].replace(/[0-9]+$/, "");
+  const withoutPrefix = slug.replace(/^hadiahnatal_untuk/i, "");
+  const raw = withoutPrefix.replace(/[0-9]+$/, "");
   return raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "";
+}
+
+function matchRecordByKey(list, key) {
+  if (!Array.isArray(list) || !key) return null;
+  const low = key.toLowerCase();
+  return (
+    list.find(
+      (r) =>
+        r.id === key ||
+        (r.slug && r.slug.toLowerCase() === low) ||
+        (r.slug && r.slug.toLowerCase() === `hadiahnatal_untuk${low}`) ||
+        (r.to && r.to.toLowerCase().replace(/[^a-z0-9]/g, "") === low)
+    ) || null
+  );
 }
 
 async function fetchSharedRecords() {
@@ -293,9 +330,12 @@ async function loadFromUrl() {
   const targetKey = slug || giftId || tokenData?.id || "";
 
   let matchedRecord = findLocalRecord(targetKey);
+  if (!matchedRecord && targetKey) {
+    matchedRecord = await findIdbRecord(targetKey);
+  }
   if (targetKey) {
     const sharedList = await fetchSharedRecords();
-    const remoteMatch = sharedList.find((r) => r.id === targetKey || r.slug === targetKey);
+    const remoteMatch = matchRecordByKey(sharedList, targetKey);
     if (remoteMatch) matchedRecord = remoteMatch;
   }
 

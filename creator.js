@@ -114,6 +114,9 @@ const BIBLE_VERSES = [
 ];
 
 const STORAGE_KEY = "virtual_gift_natal_records_v1";
+const DELETED_KEY = "virtual_gift_natal_deleted_v1";
+const IDB_NAME = "virtual_gift_natal_db";
+const IDB_STORE = "gifts_kv";
 
 const giftForm = document.getElementById("gift-form");
 const formHeading = document.getElementById("form-heading");
@@ -135,14 +138,86 @@ const totalCountEl = document.getElementById("total-count");
 const exportJsonBtn = document.getElementById("export-json-btn");
 
 let records = loadRecords();
+let deletedIds = loadDeletedIds();
 
 function loadRecords() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
   }
+}
+
+function loadDeletedIds() {
+  try {
+    const raw = localStorage.getItem(DELETED_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveDeletedIds() {
+  try {
+    localStorage.setItem(DELETED_KEY, JSON.stringify(deletedIds.slice(-100)));
+  } catch {
+    // Abaikan jika kuota localStorage penuh
+  }
+}
+
+function openGiftDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbGetRecords() {
+  try {
+    const db = await openGiftDB();
+    return await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const req = tx.objectStore(IDB_STORE).get("records");
+      req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : null);
+      req.onerror = () => resolve(null);
+    });
+  } catch {
+    return null;
+  }
+}
+
+async function idbSaveRecords(list) {
+  try {
+    const db = await openGiftDB();
+    await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(list, "records");
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch {
+    // Abaikan jika IndexedDB tidak tersedia
+  }
+}
+
+function saveLocalCache() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  } catch {
+    // Jika gambar terlalu besar untuk localStorage, tetap tersimpan di IndexedDB & server
+  }
+  idbSaveRecords(records);
 }
 
 async function syncToServer() {
@@ -151,35 +226,90 @@ async function syncToServer() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(records),
+      keepalive: true,
     });
   } catch {
-    // Mode statis tanpa server.js: tetap aman di localStorage & bisa Export gifts.json
+    // Mode statis tanpa server.js: tetap aman di IndexedDB & localStorage
   }
 }
 
 function saveRecords() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  saveLocalCache();
   syncToServer();
 }
 
-async function initRecordsFromServer() {
-  for (const endpoint of ["/api/gifts", "gifts.json"]) {
-    try {
-      const res = await fetch(endpoint, { cache: "no-store" });
-      if (res.ok) {
-        const remote = await res.json();
-        if (Array.isArray(remote) && remote.length > 0) {
-          records = remote;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-          renderTable();
-          return;
+function mergeRecordLists(primary, secondary, { includeSecondary = true } = {}) {
+  const map = new Map();
+  for (const item of primary) {
+    if (item && item.id) map.set(item.id, item);
+  }
+  if (includeSecondary) {
+    for (const item of secondary) {
+      if (!item || !item.id || deletedIds.includes(item.id)) continue;
+      const existing = map.get(item.id);
+      if (!existing) {
+        map.set(item.id, item);
+      } else {
+        const tExisting = Date.parse(existing.updatedAt || existing.createdAt || 0) || 0;
+        const tRemote = Date.parse(item.updatedAt || item.createdAt || 0) || 0;
+        if (tRemote > tExisting) {
+          map.set(item.id, item);
         }
       }
-    } catch {
-      // Lanjut
     }
   }
-  if (records.length > 0) syncToServer();
+  return Array.from(map.values()).sort((a, b) => {
+    const ta = Date.parse(a.updatedAt || a.createdAt || 0) || 0;
+    const tb = Date.parse(b.updatedAt || b.createdAt || 0) || 0;
+    return tb - ta;
+  });
+}
+
+async function initRecordsFromServer() {
+  // 1. Pulihkan dari IndexedDB terlebih dahulu jika localStorage kosong/terbatas
+  const idbRecords = await idbGetRecords();
+  if (Array.isArray(idbRecords) && idbRecords.length > 0) {
+    records = mergeRecordLists(records, idbRecords);
+    renderTable();
+  }
+
+  // 2. Cek apakah backend /api/gifts aktif
+  try {
+    const res = await fetch("/api/gifts", { cache: "no-store" });
+    if (res.ok) {
+      const remote = await res.json();
+      if (Array.isArray(remote)) {
+        const merged = mergeRecordLists(records, remote);
+        const needsServerPush = merged.length !== remote.length ||
+          merged.some((m) => {
+            const r = remote.find((x) => x.id === m.id);
+            return !r || r.updatedAt !== m.updatedAt;
+          });
+        records = merged;
+        saveLocalCache();
+        renderTable();
+        if (needsServerPush) syncToServer();
+        return;
+      }
+    }
+  } catch {
+    // Lanjut ke mode statis gifts.json
+  }
+
+  // 3. Mode statis (gifts.json): JANGAN menimpa data lokal, cukup gabungkan yang belum ada
+  try {
+    const res = await fetch("gifts.json", { cache: "no-store" });
+    if (res.ok) {
+      const remote = await res.json();
+      if (Array.isArray(remote) && remote.length > 0) {
+        records = mergeRecordLists(records, remote);
+        saveLocalCache();
+        renderTable();
+      }
+    }
+  } catch {
+    // Tidak ada gifts.json
+  }
 }
 
 function populateVerseOptions() {
@@ -194,10 +324,13 @@ function populateVerseOptions() {
 }
 
 function makeSlug(name, excludeId = "") {
-  const clean = (name || "sahabat")
+  const clean = (name || "kamu")
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
-  const base = `hadiahnatal_untuk${clean || "kamu"}`;
+  let base = clean || "kamu";
+  if (["buathadiah", "admin", "creator"].includes(base)) {
+    base = `untuk${base}`;
+  }
   let slug = base;
   let counter = 2;
   while (records.some((r) => r.slug === slug && r.id !== excludeId)) {
@@ -317,6 +450,10 @@ function renderTable() {
     });
 
     delBtn.addEventListener("click", () => {
+      if (!deletedIds.includes(rec.id)) {
+        deletedIds.push(rec.id);
+        saveDeletedIds();
+      }
       records = records.filter((item) => item.id !== rec.id);
       saveRecords();
       if (editingIdInput.value === rec.id) resetFormState();
@@ -383,6 +520,8 @@ giftForm.addEventListener("submit", async (e) => {
   const now = new Date().toISOString();
 
   const recordId = editId || `gift_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  deletedIds = deletedIds.filter((id) => id !== recordId);
+  saveDeletedIds();
   const payload = {
     id: recordId,
     slug: makeSlug(inputTo.value.trim(), recordId),
