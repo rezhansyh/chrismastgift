@@ -4,8 +4,20 @@ const BIBLE_VERSES = [
     ref: "Yesaya 9:5",
   },
   {
+    text: "Lalu kata malaikat itu kepada mereka: Jangan takut, sebab sesungguhnya aku memberitakan kepadamu kesukaan besar untuk seluruh bangsa: Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.",
+    ref: "Lukas 2:10-11",
+  },
+  {
     text: "Kemuliaan bagi Allah di tempat yang mahatinggi dan damai sejahtera di bumi di antara manusia yang berkenan kepada-Nya.",
     ref: "Lukas 2:14",
+  },
+  {
+    text: "Sesungguhnya, anak dara itu akan mengandung dan melahirkan seorang anak laki-laki, dan mereka akan menamakan Dia Imanuel — yang berarti: Allah menyertai kita.",
+    ref: "Matius 1:23",
+  },
+  {
+    text: "Ketika mereka melihat bintang itu, sangat bersukacitalah mereka.",
+    ref: "Matius 2:10",
   },
   {
     text: "Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang tunggal, supaya setiap orang yang percaya kepada-Nya tidak binasa, melainkan beroleh hidup yang kekal.",
@@ -16,28 +28,88 @@ const BIBLE_VERSES = [
     ref: "Yohanes 1:5",
   },
   {
-    text: "TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia.",
-    ref: "Bilangan 6:24-25",
+    text: "Firman itu telah menjadi manusia, dan diam di antara kita, dan kita telah melihat kemuliaan-Nya, yaitu kemuliaan yang diberikan kepada-Nya sebagai Anak Tunggal Bapa, penuh kasih karunia dan kebenaran.",
+    ref: "Yohanes 1:14",
   },
   {
-    text: "Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan damai sejahtera dan bukan rancangan kecelakaan, untuk memberikan kepadamu hari depan yang penuh harapan.",
-    ref: "Yeremia 29:11",
+    text: "Akulah terang dunia; barangsiapa mengikut Aku, ia tidak akan berjalan dalam kegelapan, melainkan ia akan mempunyai terang hidup.",
+    ref: "Yohanes 8:12",
   },
   {
     text: "Damai sejahtera Kutinggalkan bagimu. Damai sejahtera-Ku Kuberikan kepadamu, dan apa yang Kuberikan tidak seperti yang diberikan oleh dunia kepadamu. Janganlah gelisah dan gentar hatimu.",
     ref: "Yohanes 14:27",
   },
   {
-    text: "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.",
-    ref: "Filipi 4:13",
+    text: "Semuanya itu Kukatakan kepadamu, supaya sukacita-Ku ada di dalam kamu dan sukacitamu menjadi penuh.",
+    ref: "Yohanes 15:11",
+  },
+  {
+    text: "TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia; TUHAN menghadapkan wajah-Nya kepadamu dan memberi engkau damai sejahtera.",
+    ref: "Bilangan 6:24-26",
+  },
+  {
+    text: "TUHAN adalah gembalaku, takkan kekurangan aku. Ia membaringkan aku di padang yang berumput hijau, Ia membimbing aku ke air yang tenang; Ia menyegarkan jiwaku.",
+    ref: "Mazmur 23:1-3",
+  },
+  {
+    text: "TUHAN adalah terangku dan keselamatanku, kepada siapakah aku harus takut? TUHAN adalah benteng hidupku, terhadap siapakah aku harus gemetar?",
+    ref: "Mazmur 27:1",
+  },
+  {
+    text: "Dan bergembiralah karena TUHAN; maka Ia akan memberikan kepadamu apa yang diinginkan hatimu.",
+    ref: "Mazmur 37:4",
+  },
+  {
+    text: "Inilah hari yang dijadikan TUHAN, marilah kita bersorak-sorak dan bersukacita karenanya!",
+    ref: "Mazmur 118:24",
+  },
+  {
+    text: "TUHAN akan menjaga engkau terhadap segala kecelakaan; Ia akan menjaga nyawamu. TUHAN akan menjaga keluar masukmu, dari sekarang sampai selama-lamanya.",
+    ref: "Mazmur 121:7-8",
+  },
+  {
+    text: "Percayalah kepada TUHAN dengan segenap hatimu, dan janganlah bersandar kepada pengertianmu sendiri. Akuilah Dia dalam segala lakumu, maka Ia akan meluruskan jalanmu.",
+    ref: "Amsal 3:5-6",
+  },
+  {
+    text: "Serahkanlah perbuatanmu kepada TUHAN, maka terlaksanalah segala rencanamu.",
+    ref: "Amsal 16:3",
+  },
+  {
+    text: "Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan damai sejahtera dan bukan rancangan kecelakaan, untuk memberikan kepadamu hari depan yang penuh harapan.",
+    ref: "Yeremia 29:11",
+  },
+  {
+    text: "Semoga Allah, sumber pengharapan, memenuhi kamu dengan segala sukacita dan damai sejahtera dalam iman kamu, supaya oleh kekuatan Roh Kudus kamu berlimpah-limpah dalam pengharapan.",
+    ref: "Roma 15:13",
+  },
+  {
+    text: "Lakukanlah segala pekerjaanmu dalam kasih!",
+    ref: "1 Korintus 16:14",
+  },
+  {
+    text: "Syukur kepada Allah karena karunia-Nya yang tak terkatakan itu!",
+    ref: "2 Korintus 9:15",
+  },
+  {
+    text: "Tetapi buah Roh ialah: kasih, sukacita, damai sejahtera, kesabaran, kemurahan, kebaikan, kesetiaan, kelemahlembutan, penguasaan diri.",
+    ref: "Galatia 5:22-23",
   },
   {
     text: "Bersukacitalah senantiasa dalam Tuhan! Sekali lagi kukatakan: Bersukacitalah!",
     ref: "Filipi 4:4",
   },
   {
-    text: "TUHAN adalah gembalaku, takkan kekurangan aku. Ia membaringkan aku di padang yang berumput hijau, Ia membimbing aku ke air yang tenang.",
-    ref: "Mazmur 23:1-2",
+    text: "Janganlah hendaknya kamu kuatir tentang apapun juga, tetapi nyatakanlah dalam segala hal keinginanmu kepada Allah dalam doa dan permohonan dengan ucapan syukur.",
+    ref: "Filipi 4:6",
+  },
+  {
+    text: "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.",
+    ref: "Filipi 4:13",
+  },
+  {
+    text: "Setiap pemberian yang baik dan setiap anugerah yang sempurna, datangnya dari atas, diturunkan dari Bapa segala terang; pada-Nya tidak ada perubahan atau bayangan karena pertukaran.",
+    ref: "Yakobus 1:17",
   },
 ];
 

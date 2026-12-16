@@ -1,12 +1,24 @@
-// Daftar potongan ayat Alkitab (random khusus untuk setiap penerima)
+// Daftar potongan ayat Alkitab (banyak pilihan untuk Natal & berkat)
 const BIBLE_VERSES = [
   {
     text: "Sebab seorang anak telah lahir untuk kita, seorang putera telah diberikan untuk kita; lambang pemerintahan ada di atas bahunya, dan namanya disebutkan orang: Penasihat Ajaib, Allah yang Perkasa, Bapa yang Kekal, Raja Damai.",
     ref: "Yesaya 9:5",
   },
   {
+    text: "Lalu kata malaikat itu kepada mereka: Jangan takut, sebab sesungguhnya aku memberitakan kepadamu kesukaan besar untuk seluruh bangsa: Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.",
+    ref: "Lukas 2:10-11",
+  },
+  {
     text: "Kemuliaan bagi Allah di tempat yang mahatinggi dan damai sejahtera di bumi di antara manusia yang berkenan kepada-Nya.",
     ref: "Lukas 2:14",
+  },
+  {
+    text: "Sesungguhnya, anak dara itu akan mengandung dan melahirkan seorang anak laki-laki, dan mereka akan menamakan Dia Imanuel — yang berarti: Allah menyertai kita.",
+    ref: "Matius 1:23",
+  },
+  {
+    text: "Ketika mereka melihat bintang itu, sangat bersukacitalah mereka.",
+    ref: "Matius 2:10",
   },
   {
     text: "Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang tunggal, supaya setiap orang yang percaya kepada-Nya tidak binasa, melainkan beroleh hidup yang kekal.",
@@ -17,28 +29,88 @@ const BIBLE_VERSES = [
     ref: "Yohanes 1:5",
   },
   {
-    text: "TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia.",
-    ref: "Bilangan 6:24-25",
+    text: "Firman itu telah menjadi manusia, dan diam di antara kita, dan kita telah melihat kemuliaan-Nya, yaitu kemuliaan yang diberikan kepada-Nya sebagai Anak Tunggal Bapa, penuh kasih karunia dan kebenaran.",
+    ref: "Yohanes 1:14",
   },
   {
-    text: "Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan damai sejahtera dan bukan rancangan kecelakaan, untuk memberikan kepadamu hari depan yang penuh harapan.",
-    ref: "Yeremia 29:11",
+    text: "Akulah terang dunia; barangsiapa mengikut Aku, ia tidak akan berjalan dalam kegelapan, melainkan ia akan mempunyai terang hidup.",
+    ref: "Yohanes 8:12",
   },
   {
     text: "Damai sejahtera Kutinggalkan bagimu. Damai sejahtera-Ku Kuberikan kepadamu, dan apa yang Kuberikan tidak seperti yang diberikan oleh dunia kepadamu. Janganlah gelisah dan gentar hatimu.",
     ref: "Yohanes 14:27",
   },
   {
-    text: "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.",
-    ref: "Filipi 4:13",
+    text: "Semuanya itu Kukatakan kepadamu, supaya sukacita-Ku ada di dalam kamu dan sukacitamu menjadi penuh.",
+    ref: "Yohanes 15:11",
+  },
+  {
+    text: "TUHAN memberkati engkau dan melindungi engkau; TUHAN menyinari engkau dengan wajah-Nya dan memberi engkau kasih karunia; TUHAN menghadapkan wajah-Nya kepadamu dan memberi engkau damai sejahtera.",
+    ref: "Bilangan 6:24-26",
+  },
+  {
+    text: "TUHAN adalah gembalaku, takkan kekurangan aku. Ia membaringkan aku di padang yang berumput hijau, Ia membimbing aku ke air yang tenang; Ia menyegarkan jiwaku.",
+    ref: "Mazmur 23:1-3",
+  },
+  {
+    text: "TUHAN adalah terangku dan keselamatanku, kepada siapakah aku harus takut? TUHAN adalah benteng hidupku, terhadap siapakah aku harus gemetar?",
+    ref: "Mazmur 27:1",
+  },
+  {
+    text: "Dan bergembiralah karena TUHAN; maka Ia akan memberikan kepadamu apa yang diinginkan hatimu.",
+    ref: "Mazmur 37:4",
+  },
+  {
+    text: "Inilah hari yang dijadikan TUHAN, marilah kita bersorak-sorak dan bersukacita karenanya!",
+    ref: "Mazmur 118:24",
+  },
+  {
+    text: "TUHAN akan menjaga engkau terhadap segala kecelakaan; Ia akan menjaga nyawamu. TUHAN akan menjaga keluar masukmu, dari sekarang sampai selama-lamanya.",
+    ref: "Mazmur 121:7-8",
+  },
+  {
+    text: "Percayalah kepada TUHAN dengan segenap hatimu, dan janganlah bersandar kepada pengertianmu sendiri. Akuilah Dia dalam segala lakumu, maka Ia akan meluruskan jalanmu.",
+    ref: "Amsal 3:5-6",
+  },
+  {
+    text: "Serahkanlah perbuatanmu kepada TUHAN, maka terlaksanalah segala rencanamu.",
+    ref: "Amsal 16:3",
+  },
+  {
+    text: "Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu, demikianlah firman TUHAN, yaitu rancangan damai sejahtera dan bukan rancangan kecelakaan, untuk memberikan kepadamu hari depan yang penuh harapan.",
+    ref: "Yeremia 29:11",
+  },
+  {
+    text: "Semoga Allah, sumber pengharapan, memenuhi kamu dengan segala sukacita dan damai sejahtera dalam iman kamu, supaya oleh kekuatan Roh Kudus kamu berlimpah-limpah dalam pengharapan.",
+    ref: "Roma 15:13",
+  },
+  {
+    text: "Lakukanlah segala pekerjaanmu dalam kasih!",
+    ref: "1 Korintus 16:14",
+  },
+  {
+    text: "Syukur kepada Allah karena karunia-Nya yang tak terkatakan itu!",
+    ref: "2 Korintus 9:15",
+  },
+  {
+    text: "Tetapi buah Roh ialah: kasih, sukacita, damai sejahtera, kesabaran, kemurahan, kebaikan, kesetiaan, kelemahlembutan, penguasaan diri.",
+    ref: "Galatia 5:22-23",
   },
   {
     text: "Bersukacitalah senantiasa dalam Tuhan! Sekali lagi kukatakan: Bersukacitalah!",
     ref: "Filipi 4:4",
   },
   {
-    text: "TUHAN adalah gembalaku, takkan kekurangan aku. Ia membaringkan aku di padang yang berumput hijau, Ia membimbing aku ke air yang tenang.",
-    ref: "Mazmur 23:1-2",
+    text: "Janganlah hendaknya kamu kuatir tentang apapun juga, tetapi nyatakanlah dalam segala hal keinginanmu kepada Allah dalam doa dan permohonan dengan ucapan syukur.",
+    ref: "Filipi 4:6",
+  },
+  {
+    text: "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.",
+    ref: "Filipi 4:13",
+  },
+  {
+    text: "Setiap pemberian yang baik dan setiap anugerah yang sempurna, datangnya dari atas, diturunkan dari Bapa segala terang; pada-Nya tidak ada perubahan atau bayangan karena pertukaran.",
+    ref: "Yakobus 1:17",
   },
 ];
 
@@ -68,7 +140,13 @@ const verseRef = document.getElementById("verse-ref");
 const portraitName = document.getElementById("portrait-name");
 const portraitImg = document.getElementById("portrait-img");
 const portraitPlaceholder = document.getElementById("portrait-placeholder");
-const downloadPortraitBtn = document.getElementById("download-portrait-btn");
+const cardActionBtns = document.querySelectorAll("[data-card-action]");
+const shareModal = document.getElementById("share-modal");
+const closeShareModal = document.getElementById("close-share-modal");
+const shareWaLink = document.getElementById("share-wa-link");
+const shareIgBtn = document.getElementById("share-ig-btn");
+const shareCopyBtn = document.getElementById("share-copy-btn");
+const shareFeedback = document.getElementById("share-feedback");
 
 const floatingCards = document.querySelectorAll(".floating-card");
 const focusBackdrop = document.getElementById("focus-backdrop");
@@ -84,14 +162,43 @@ let isUntying = false;
 let untyingTimer = null;
 let currentVerseIdx = 0;
 
-// Pilih ayat random (bisa diacak ulang atau berdasarkan nama penerima)
-function pickRandomVerse(excludeIdx = -1) {
-  let idx = Math.floor(Math.random() * BIBLE_VERSES.length);
-  if (BIBLE_VERSES.length > 1 && idx === excludeIdx) {
-    idx = (idx + 1) % BIBLE_VERSES.length;
+// Pilih ayat tetap per penerima (tidak berubah walaupun halaman di-refresh)
+function hashString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
   }
-  currentVerseIdx = idx;
-  const v = BIBLE_VERSES[idx];
+  return h >>> 0;
+}
+
+function getFixedVerseIndex(recipientKey) {
+  const storageKey = `virtual_gift_natal_verse_${recipientKey || "default"}`;
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved !== null) {
+      const idx = Number(saved);
+      if (Number.isInteger(idx) && idx >= 0 && idx < BIBLE_VERSES.length) {
+        return idx;
+      }
+    }
+  } catch {
+    // Abaikan jika localStorage tidak tersedia
+  }
+
+  const idx = hashString(String(recipientKey || "default").toLowerCase()) % BIBLE_VERSES.length;
+  try {
+    localStorage.setItem(storageKey, String(idx));
+  } catch {
+    // Abaikan
+  }
+  return idx;
+}
+
+function setVerseByIndex(idx) {
+  const safeIdx = Number.isInteger(idx) && idx >= 0 && idx < BIBLE_VERSES.length ? idx : 0;
+  currentVerseIdx = safeIdx;
+  const v = BIBLE_VERSES[safeIdx];
   verseText.textContent = `"${v.text}"`;
   verseRef.textContent = v.ref;
 }
@@ -205,11 +312,9 @@ async function loadFromUrl() {
       ? src.v
       : -1;
     if (vIdx >= 0) {
-      currentVerseIdx = vIdx;
-      verseText.textContent = `"${BIBLE_VERSES[vIdx].text}"`;
-      verseRef.textContent = BIBLE_VERSES[vIdx].ref;
+      setVerseByIndex(vIdx);
     } else {
-      pickRandomVerse();
+      setVerseByIndex(getFixedVerseIndex(targetKey || currentData.to));
     }
     return;
   }
@@ -222,7 +327,7 @@ async function loadFromUrl() {
     img: params.get("img")?.trim() || "",
   };
   applyData(currentData);
-  pickRandomVerse();
+  setVerseByIndex(getFixedVerseIndex(slug || currentData.to));
 }
 
 // Buka & Tutup Amplop (Tahap 1: Lepas Tali -> Tahap 2: Amplop Terbuka & 3 Kartu Melayang)
@@ -264,7 +369,7 @@ function closeEnvelope() {
 envelopeBtn.addEventListener("click", openEnvelope);
 resetBtn.addEventListener("click", closeEnvelope);
 
-// Unduh Lukisan Wajah (Card 3)
+// Unduh & Bagikan Semua Kartu (Render Kartu Resolusi Tinggi ke PNG via Canvas)
 function triggerDownload(href, filename) {
   const link = document.createElement("a");
   link.href = href;
@@ -281,35 +386,368 @@ function sanitizeFilename(name) {
     .replace(/^-|-$/g, "");
 }
 
-if (downloadPortraitBtn) {
-  downloadPortraitBtn.addEventListener("click", (e) => {
-    e.stopPropagation(); // Jangan menutup/mengubah fokus kartu saat klik unduh
-    const safeName = sanitizeFilename(currentData.to);
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 10) {
+  const words = String(text || "").split(/\s+/);
+  let line = "";
+  let curY = y;
+  let lineCount = 0;
+
+  for (let i = 0; i < words.length; i++) {
+    const testLine = line ? `${line} ${words[i]}` : words[i];
+    if (ctx.measureText(testLine).width > maxWidth && line) {
+      ctx.fillText(line, x, curY);
+      line = words[i];
+      curY += lineHeight;
+      lineCount++;
+      if (lineCount >= maxLines - 1) {
+        break;
+      }
+    } else {
+      line = testLine;
+    }
+  }
+  if (line) {
+    ctx.fillText(line, x, curY);
+    curY += lineHeight;
+  }
+  return curY;
+}
+
+function loadImageElement(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+async function renderCardToBlob(cardNum) {
+  const W = 900;
+  const H = 1080;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+
+  // 1. Latar gradien sesuai gaya impasto masing-masing kartu
+  const palettes = {
+    "1": ["#642a23", "#4d1f19"],
+    "2": ["#8796b2", "#6d7c98"],
+    "3": ["#256a56", "#194c3d"],
+  };
+  const [c1, c2] = palettes[cardNum] || palettes["1"];
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, c1);
+  grad.addColorStop(1, c2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Border tipis dalam kartu
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.lineWidth = 8;
+  drawRoundedRect(ctx, 20, 20, W - 40, H - 40, 28);
+  ctx.stroke();
+
+  // 2. Titik-titik salju cat putih
+  for (let i = 0; i < 65; i++) {
+    const px = ((i * 137) % (W - 80)) + 40;
+    const py = ((i * 211) % (H - 80)) + 40;
+    ctx.beginPath();
+    ctx.arc(px, py, (i % 3) + 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.65)";
+    ctx.fill();
+  }
+
+  // 3. Judul "Merry Christmas"
+  ctx.save();
+  ctx.translate(W / 2, 108);
+  ctx.rotate(-0.03);
+  ctx.font = 'bold 74px "Caveat", Georgia, serif';
+  ctx.fillStyle = "#fffef9";
+  ctx.textAlign = "center";
+  ctx.shadowColor = "rgba(0,0,0,0.3)";
+  ctx.shadowBlur = 10;
+  ctx.fillText("Merry Christmas", 0, 0);
+  ctx.restore();
+
+  if (cardNum === "1" || cardNum === "2") {
+    // Gambar ilustrasi SVG dari kartu (.impasto-svg)
+    const svgEl = document.querySelector(`.card-${cardNum} .impasto-svg`);
+    if (svgEl) {
+      const svgStr = new XMLSerializer().serializeToString(svgEl);
+      const svgUrl = URL.createObjectURL(new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }));
+      try {
+        const artImg = await loadImageElement(svgUrl);
+        ctx.drawImage(artImg, (W - 330) / 2, 145, 330, 220);
+      } finally {
+        URL.revokeObjectURL(svgUrl);
+      }
+    }
+
+    // Panel krem untuk ucapan atau ayat
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.25)";
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = "rgba(255, 252, 245, 0.96)";
+    drawRoundedRect(ctx, 72, 395, W - 144, 590, 28);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.textAlign = "center";
+    if (cardNum === "1") {
+      ctx.fillStyle = "#111827";
+      ctx.font = 'bold 48px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(`Untuk ${currentData.to},`, W / 2, 480);
+
+      ctx.fillStyle = "#374151";
+      ctx.font = '500 31px "Plus Jakarta Sans", sans-serif';
+      const nextY = wrapText(ctx, currentData.msg, W / 2, 560, W - 230, 48, 7);
+
+      ctx.fillStyle = "#6e5340";
+      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText("Dengan hangat,", W / 2, Math.max(nextY + 38, 860));
+
+      ctx.fillStyle = "#111827";
+      ctx.font = 'bold 44px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(currentData.from, W / 2, Math.max(nextY + 90, 912));
+    } else {
+      const verseObj = BIBLE_VERSES[currentVerseIdx] || BIBLE_VERSES[0];
+      ctx.fillStyle = "#1f2937";
+      ctx.font = 'italic 600 36px "Cormorant Garamond", Georgia, serif';
+      const nextY = wrapText(ctx, `"${verseObj.text}"`, W / 2, 495, W - 220, 50, 8);
+
+      ctx.fillStyle = "#a32222";
+      ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(verseObj.ref, W / 2, Math.max(nextY + 26, 865));
+
+      ctx.fillStyle = "#6e5340";
+      ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`Ayat spesial untuk ${currentData.to}`, W / 2, Math.max(nextY + 72, 915));
+    }
+  } else {
+    // Kartu 3: Bingkai lukisan wajah digital
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.3)";
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = "#fffaf0";
+    drawRoundedRect(ctx, 110, 175, W - 220, W - 220, 26);
+    ctx.fill();
+    ctx.restore();
+
+    const frameX = 126;
+    const frameY = 191;
+    const frameSize = W - 252;
 
     if (currentData.img) {
-      triggerDownload(currentData.img, `lukisan-wajah-${safeName}.png`);
+      try {
+        const photo = await loadImageElement(currentData.img);
+        ctx.save();
+        drawRoundedRect(ctx, frameX, frameY, frameSize, frameSize, 18);
+        ctx.clip();
+        const scale = Math.max(frameSize / photo.width, frameSize / photo.height);
+        const dw = photo.width * scale;
+        const dh = photo.height * scale;
+        ctx.drawImage(photo, frameX + (frameSize - dw) / 2, frameY + (frameSize - dh) / 2, dw, dh);
+        ctx.restore();
+      } catch {
+        // Abaikan jika gagal memuat gambar eksternal CORS
+      }
+    } else {
+      const svgEl = portraitPlaceholder.querySelector("svg");
+      if (svgEl) {
+        const svgStr = new XMLSerializer().serializeToString(svgEl);
+        const svgUrl = URL.createObjectURL(new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }));
+        try {
+          const sketchImg = await loadImageElement(svgUrl);
+          ctx.save();
+          drawRoundedRect(ctx, frameX, frameY, frameSize, frameSize, 18);
+          ctx.clip();
+          ctx.drawImage(sketchImg, frameX, frameY, frameSize, frameSize);
+          ctx.restore();
+        } finally {
+          URL.revokeObjectURL(svgUrl);
+        }
+      }
+    }
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fffef9";
+    ctx.font = 'bold 42px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(`Potret ${currentData.to}`, W / 2, 945);
+
+    ctx.fillStyle = "rgba(255,254,249,0.82)";
+    ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(`Dari ${currentData.from}`, W / 2, 995);
+  }
+
+  return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), "image/png"));
+}
+
+function getCardShareText(cardNum) {
+  if (cardNum === "1") {
+    return `🎄 Selamat Hari Natal untuk ${currentData.to}!\n"${currentData.msg}"\n— ${currentData.from}\n\nLihat hadiah Natal virtualnya: ${window.location.href}`;
+  }
+  if (cardNum === "2") {
+    const v = BIBLE_VERSES[currentVerseIdx] || BIBLE_VERSES[0];
+    return `✨ Ayat Natal untuk ${currentData.to}:\n"${v.text}" (${v.ref})\n\nBuka kartu hadiahnya: ${window.location.href}`;
+  }
+  return `🎨 Lukisan Wajah Spesial Natal untuk ${currentData.to} dari ${currentData.from}!\nLihat di sini: ${window.location.href}`;
+}
+
+function getCardFilename(cardNum) {
+  const safeName = sanitizeFilename(currentData.to);
+  if (cardNum === "1") return `kartu-ucapan-natal-${safeName}.png`;
+  if (cardNum === "2") return `kartu-ayat-natal-${safeName}.png`;
+  return `lukisan-wajah-${safeName}.png`;
+}
+
+let activeShareCardNum = "1";
+
+function openShareModal(cardNum) {
+  activeShareCardNum = cardNum;
+  shareFeedback.textContent = "";
+  const text = getCardShareText(cardNum);
+  shareWaLink.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  shareModal.classList.remove("hidden");
+}
+
+function closeShareDialog() {
+  shareModal.classList.add("hidden");
+}
+
+if (closeShareModal) closeShareModal.addEventListener("click", closeShareDialog);
+if (shareModal) {
+  shareModal.addEventListener("click", (e) => {
+    if (e.target === shareModal) closeShareDialog();
+  });
+}
+
+if (shareIgBtn) {
+  shareIgBtn.addEventListener("click", async () => {
+    const blob = await renderCardToBlob(activeShareCardNum);
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    triggerDownload(url, getCardFilename(activeShareCardNum));
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    shareFeedback.textContent = "Gambar kartu tersimpan! Buka Instagram lalu unggah dari Galeri ke Story/Feed 📸";
+  });
+}
+
+if (shareCopyBtn) {
+  shareCopyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(getCardShareText(activeShareCardNum));
+      shareFeedback.textContent = "Teks & link berhasil disalin! Siap ditempel ke WA / IG ✓";
+    } catch {
+      shareFeedback.textContent = "Salin manual dari address bar browser.";
+    }
+  });
+}
+
+async function getPortraitOnlyBlob() {
+  if (currentData.img) {
+    try {
+      const res = await fetch(currentData.img);
+      if (res.ok) return await res.blob();
+    } catch {
+      // Lanjut ke fallback canvas / direct download
+    }
+    try {
+      const photo = await loadImageElement(currentData.img);
+      const canvas = document.createElement("canvas");
+      canvas.width = photo.naturalWidth || photo.width;
+      canvas.height = photo.naturalHeight || photo.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(photo, 0, 0);
+      return await new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/png"));
+    } catch {
+      return null;
+    }
+  }
+
+  const svgEl = portraitPlaceholder.querySelector("svg");
+  if (!svgEl) return null;
+  const svgStr = new XMLSerializer().serializeToString(svgEl);
+  const svgUrl = URL.createObjectURL(new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" }));
+  try {
+    const img = await loadImageElement(svgUrl);
+    const canvas = document.createElement("canvas");
+    canvas.width = 720;
+    canvas.height = 840;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return await new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/png"));
+  } finally {
+    URL.revokeObjectURL(svgUrl);
+  }
+}
+
+cardActionBtns.forEach((btn) => {
+  btn.addEventListener("click", async (e) => {
+    e.stopPropagation(); // Jangan ubah status fokus kartu
+    const action = btn.dataset.cardAction;
+    const cardNum = btn.dataset.card || "1";
+
+    if (action === "download") {
+      if (cardNum === "3") {
+        // Khusus lukisan wajah: unduh gambarnya saja tanpa bingkai kartu
+        const portraitBlob = await getPortraitOnlyBlob();
+        if (portraitBlob) {
+          const url = URL.createObjectURL(portraitBlob);
+          triggerDownload(url, getCardFilename("3"));
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } else if (currentData.img) {
+          triggerDownload(currentData.img, getCardFilename("3"));
+        }
+        return;
+      }
+
+      const blob = await renderCardToBlob(cardNum);
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      triggerDownload(url, getCardFilename(cardNum));
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       return;
     }
 
-    // Jika masih memakai pratinjau SVG, konversi ke PNG agar tetap bisa diunduh
-    const svgEl = portraitPlaceholder.querySelector("svg");
-    if (!svgEl) return;
-    const svgData = new XMLSerializer().serializeToString(svgEl);
-    const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(svgBlob);
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 720;
-      canvas.height = 840;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(url);
-      triggerDownload(canvas.toDataURL("image/png"), `lukisan-wajah-${safeName}.png`);
-    };
-    img.src = url;
+    if (action === "share") {
+      const blob = await renderCardToBlob(cardNum);
+      const filename = getCardFilename(cardNum);
+      const text = getCardShareText(cardNum);
+
+      if (blob && navigator.canShare && navigator.share) {
+        try {
+          const file = new File([blob], filename, { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: "Hadiah Natal Virtual 🎄",
+              text,
+              files: [file],
+            });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      // Fallback untuk browser desktop: tampilkan modal WA / Instagram / Salin Link
+      openShareModal(cardNum);
+    }
   });
-}
+});
 
 // Fokus Kartu saat Diklik
 function clearCardFocus() {
@@ -466,6 +904,7 @@ function animateConfetti() {
 // Pemutar Musik ("Once Bitten" via <audio>, dengan fallback melodi kotak musik jika file MP3 belum ada)
 let audioCtx = null;
 let isPlayingMusic = false;
+let isStartingMusic = false;
 let musicTimer = null;
 let noteIndex = 0;
 let usingAudioFile = false;
@@ -534,7 +973,8 @@ function scheduleNextNote() {
 }
 
 async function startMusic({ autoUnlock = false } = {}) {
-  if (isPlayingMusic) return;
+  if (isPlayingMusic || isStartingMusic) return;
+  isStartingMusic = true;
 
   try {
     bgMusic.volume = 0.75;
@@ -545,15 +985,18 @@ async function startMusic({ autoUnlock = false } = {}) {
     musicIcon.textContent = "🔊";
     musicLabel.textContent = "Hentikan: Last Christmas";
   } catch (err) {
-    if (err && err.name === "NotAllowedError") {
-      // Browser memblokir autoplay sebelum ada interaksi: siapkan pemicu instan di sentuhan/klik pertama di mana saja
+    if (err && (err.name === "NotAllowedError" || err.name === "AbortError")) {
+      // Browser memblokir autoplay sebelum ada interaksi: siapkan pemicu instan di sentuhan/klik pertama (kecuali tombol musik sendiri)
       if (autoUnlock) {
-        const unlock = () => {
-          document.removeEventListener("pointerdown", unlock, true);
+        const unlock = (ev) => {
+          if (ev.target && ev.target.closest && ev.target.closest("#music-btn")) return;
+          document.removeEventListener("click", unlock, true);
+          document.removeEventListener("touchstart", unlock, true);
           document.removeEventListener("keydown", unlock, true);
           if (!isPlayingMusic) startMusic();
         };
-        document.addEventListener("pointerdown", unlock, true);
+        document.addEventListener("click", unlock, true);
+        document.addEventListener("touchstart", unlock, true);
         document.addEventListener("keydown", unlock, true);
       }
       return;
@@ -566,6 +1009,8 @@ async function startMusic({ autoUnlock = false } = {}) {
     musicIcon.textContent = "🔊";
     musicLabel.textContent = "Hentikan: Last Christmas";
     scheduleNextNote();
+  } finally {
+    isStartingMusic = false;
   }
 }
 

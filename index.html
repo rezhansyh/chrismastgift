@@ -91,6 +91,14 @@
             </p>
             <p class="card-sign">Dengan hangat, <strong id="card-sender">Pengirim</strong></p>
           </div>
+          <div class="card-actions">
+            <button class="card-action-btn btn-download" data-card-action="download" data-card="1" type="button">
+              ⬇️ Unduh
+            </button>
+            <button class="card-action-btn btn-share" data-card-action="share" data-card="1" type="button">
+              📤 Bagikan
+            </button>
+          </div>
         </article>
 
         <!-- Kartu 2: Ayat Alkitab Random (Gaya Cat Impasto Snowman di Biru Abu) -->
@@ -128,6 +136,14 @@
             </blockquote>
             <cite class="verse-ref" id="verse-ref">Yesaya 9:5</cite>
             <p class="verse-note">Ayat spesial untuk <span id="verse-for">kamu</span></p>
+          </div>
+          <div class="card-actions">
+            <button class="card-action-btn btn-download" data-card-action="download" data-card="2" type="button">
+              ⬇️ Unduh
+            </button>
+            <button class="card-action-btn btn-share" data-card-action="share" data-card="2" type="button">
+              📤 Bagikan
+            </button>
           </div>
         </article>
 
@@ -172,9 +188,14 @@
             <p class="portrait-caption">
               Potret <strong id="portrait-name">Sahabat Tersayang</strong>
             </p>
-            <button id="download-portrait-btn" class="download-btn" type="button">
-              ⬇️ Unduh Lukisan
-            </button>
+            <div class="card-actions">
+              <button id="download-portrait-btn" class="card-action-btn btn-download" data-card-action="download" data-card="3" type="button">
+                ⬇️ Unduh
+              </button>
+              <button class="card-action-btn btn-share" data-card-action="share" data-card="3" type="button">
+                📤 Bagikan
+              </button>
+            </div>
           </div>
         </article>
       </div>
@@ -229,6 +250,29 @@
 
     <p class="hint-bar" id="hint-bar">Ketuk amplop untuk membukanya ✉️</p>
   </main>
+
+  <!-- Modal Bagikan ke Sosial Media (Fallback untuk browser desktop) -->
+  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-card share-modal-card">
+      <div class="modal-header">
+        <h3 id="share-modal-title">Bagikan Kartu Natal 📤</h3>
+        <button id="close-share-modal" class="close-btn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <p class="share-desc" id="share-desc">Pilih cara berbagi ke WhatsApp atau Instagram:</p>
+      <div class="share-options">
+        <a id="share-wa-link" class="share-opt-btn share-wa" target="_blank" rel="noopener">
+          💬 Bagikan ke WhatsApp
+        </a>
+        <button id="share-ig-btn" class="share-opt-btn share-ig" type="button">
+          📸 Simpan PNG untuk Instagram Story / Feed
+        </button>
+        <button id="share-copy-btn" class="share-opt-btn share-copy" type="button">
+          🔗 Salin Teks &amp; Link
+        </button>
+      </div>
+      <p id="share-feedback" class="share-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
 
   <audio id="bg-music" src="assets/once-bitten.mp3" loop preload="auto"></audio>
   <script src="script.js"></script>
